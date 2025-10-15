@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Kilitlenme Simülasyonu v3.1</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <div id="glitch-overlay"></div>
+
+    <div id="ana-konteyner">
+        <button id="yeniden-baslat-butonu" onclick="yenidenBaslatmaIstegi()" class="gizli">
+            [SİSTEM KONTROL] Zorla Yeniden Başlat
+        </button>
+
+        <header>
+            <div id="logo">S.K.S. V3.1</div>
+            <div id="status-bar">Durum: <span id="sistem-durumu">İşletimsel</span></div>
+        </header>
+
+        <div id="baslangic-ekrani" class="ekran aktif">
+            <h1 class="glitch-text" data-text="Çekirdek Sistem Analizi Başlat">Çekirdek Sistem Analizi Başlat</h1>
+            <p>Sistem Dosya Bütünlüğünü ve Kritik İşletim Verilerini Kontrol Etmek İçin İşlemi Başlatın.</p>
+            <button onclick="baslatTamEkran()">TAM SİSTEM ANALİZİ BAŞLAT</button>
+        </div>
+
+        <div id="taramamodulu" class="ekran">
+            <div id="tarama-bilgi">
+                <div class="tarama-baslik">
+                    <h2>Gerçek Zamanlı Veri Akışı</h2>
+                    <span id="gecen-sure">00:00</span>
+                </div>
+                
+                <div id="ilerleme-gosterge">
+                    <p id="tarama-faz">Aşama Başlatılıyor...</p>
+                    <div id="ilerleme-cubugu" class="bar-ana"><div id="tarama-bar" class="ilerleme-içi"></div></div>
+                    <p id="tarama-mesaj" class="bilgi-mesaj"></p>
+                </div>
+                
+                <div id="sonuc-ozet">
+                    <h3>RAPOR KONTROLÜ</h3>
+                    <p>Taranan Dosya Sayısı: <span id="dosya-sayisi">0</span></p>
+                    <p class="hata-sayac">Kritik İmza Hata Sayısı: <span id="hata-sayisi">0</span></p>
+                </div>
+            </div>
+
+            <div id="kurtarma-butonu-alani" class="gizli">
+                <p class="uyari">Kritik Eşik Aşıldı. Zorunlu Kurtarma Modülü Gereklidir!</p>
+                <button onclick="baslatKurtarma()">KRİTİK HATA KURTARMA MODÜLÜNÜ AKTİF ET</button>
+            </div>
+        </div>
+
+        <div id="kurtarma-modulu" class="ekran">
+            <h2 class="glitch-text" data-text="ZORUNLU KURTARMA İŞLEMİ GİRİŞİMİ">ZORUNLU KURTARMA İŞLEMİ GİRİŞİMİ</h2>
+            <p id="kurtarma-mesaj">Tespit edilen hatalar onarılmaya çalışılıyor. Sistem Bütünlüğü Düşük...</p>
+            
+            <div id="kurtarma-ilerleme-alani">
+                <p id="kurtarma-faz">Kurtarma Aşaması Başlatılıyor...</p>
+                <div id="kurtarma-cubugu" class="bar-ana"><div id="kurtarma-bar" class="ilerleme-içi"></div></div>
+            </div>
+
+            <div id="nihai-hata-kutusu" class="gizli">
+                <div class="kilit-simge">!!!</div>
+                 <h3 class="glitch-text" data-text="SİSTEM ÇEKİRDEK KİLİTLENMESİ (0xDEADBEEF)">SİSTEM ÇEKİRDEK KİLİTLENMESİ (0xDEADBEEF)</h3>
+                <p>Geri döndürülemez Hata. Sistem kalıcı olarak KİLİTLENDİ. Veri Erişimi İptal.</p>
+                <button onclick="kapatVeSifirla()">ERİŞİM KİLİDİNİ KALDIR (Simülasyonu Bitir)</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

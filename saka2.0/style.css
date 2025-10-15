@@ -1,0 +1,303 @@
+/* style.css - Ultra-Gelişmiş Terminal Glitch (V3.2 - GÜÇLENDİRİLMİŞ) */
+
+/* ------------------------------------
+   TEMEL STİL VE FONT
+   ------------------------------------ */
+body {
+    font-family: 'Consolas', monospace;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    background-color: #0d0d0d; /* Mutlak Siyah/Koyu Gri */
+    color: #4CAF50; /* Malakit Yeşil (Canlı) */
+    text-align: center;
+    overflow: hidden;
+    position: relative;
+}
+
+/* ------------------------------------
+   GLITCH VE YANIP SÖNME KATMANI
+   ------------------------------------ */
+#glitch-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9999; 
+    opacity: 0; 
+}
+
+/* ------------------------------------
+   ANA KONTEYNER VE GÖRÜNÜM
+   ------------------------------------ */
+#ana-konteyner {
+    width: 90%;
+    max-width: 1200px;
+    background-color: rgba(18, 18, 18, 0.95);
+    border: 3px solid #4CAF50; 
+    box-shadow: 0 0 50px rgba(76, 175, 80, 0.4), inset 0 0 10px rgba(76, 175, 80, 0.1);
+    padding: 50px;
+    border-radius: 0;
+    position: relative;
+    -webkit-transition: all 0.05s linear; /* Vendor Prefix */
+    transition: all 0.05s linear;
+}
+
+.ekran {
+    display: none; /* Başlangıçta tüm ekranlar gizli */
+    -webkit-animation: fadeIn 0.5s ease-out;
+    animation: fadeIn 0.5s ease-out;
+}
+
+.ekran.aktif {
+    display: block;
+}
+
+/* ------------------------------------
+   BAŞLIK, BUTONLAR VE İLERLEME ÇUBUĞU
+   ------------------------------------ */
+/* (Bu kısımlarda tema değişiklikleri olmadı, önceki görünümü koruyor) */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #2e7d32;
+    padding-bottom: 20px;
+    margin-bottom: 40px;
+}
+#logo {
+    font-size: 2.2em;
+    color: #03A9F4;
+    text-shadow: 0 0 10px rgba(3, 169, 244, 0.8);
+    letter-spacing: 3px;
+}
+#status-bar {
+    font-size: 1.3em;
+    border: 1px solid #4CAF50;
+    padding: 7px 12px;
+    border-radius: 3px;
+    background-color: #1a1a1a;
+}
+button {
+    padding: 20px 50px;
+    margin-top: 50px;
+    border: 2px solid #4CAF50;
+    border-radius: 0;
+    background-color: rgba(76, 175, 80, 0.1);
+    color: #4CAF50;
+    font-size: 1.4em;
+    font-weight: bold;
+    box-shadow: 0 0 20px rgba(76, 175, 80, 0.6);
+    text-transform: uppercase;
+    cursor: pointer;
+    -webkit-transition: all 0.2s;
+    transition: all 0.2s;
+}
+button:hover {
+    background-color: #4CAF50;
+    color: #0d0d0d;
+    box-shadow: 0 0 35px rgba(76, 175, 80, 1.0);
+    -webkit-transform: scale(1.03);
+    transform: scale(1.03);
+}
+.bar-ana {
+    height: 45px;
+    background-color: #1a1a1a;
+    border: 2px solid #2e7d32;
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.8);
+    overflow: hidden; /* Animasyon kaymasını görmek için */
+}
+.ilerleme-içi {
+    height: 100%;
+    width: 0%;
+    background-color: #03A9F4;
+    box-shadow: 0 0 15px rgba(3, 169, 244, 0.7) inset;
+    -webkit-transition: width 0.3s linear, background-color 0.5s ease;
+    transition: width 0.3s linear, background-color 0.5s ease;
+
+    /* İlerleme çizgisi animasyonu */
+    position: relative;
+}
+/* İlerleme çizgisi animasyonu için ::after elementi */
+.ilerleme-içi::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Çizgiler, ana temaya uyumlu, daha belirgin */
+    background: repeating-linear-gradient(
+        -45deg,
+        rgba(255, 255, 255, 0.2), 
+        rgba(255, 255, 255, 0.2) 8px,
+        transparent 8px,
+        transparent 16px
+    );
+    -webkit-animation: kayma 1.5s linear infinite;
+    animation: kayma 1.5s linear infinite;
+}
+
+/* ------------------------------------
+   ANİMASYONLAR (Glitch Odaklı)
+   ------------------------------------ */
+
+/* 1. ANA KONTEYNER GLITCH (Ekranın Titremesi) */
+.glitch-active #ana-konteyner {
+    -webkit-animation: glitchContainer 0.05s linear infinite alternate;
+    animation: glitchContainer 0.05s linear infinite alternate;
+}
+
+/* Daha agresif ve belirgin bir titreme */
+@-webkit-keyframes glitchContainer {
+    0% { -webkit-transform: translate(1px, 1px) scale(1.001); }
+    25% { -webkit-transform: translate(-1px, 1px) scale(1.005); }
+    50% { -webkit-transform: translate(1px, -1px) scale(1.001); }
+    75% { -webkit-transform: translate(-1px, -1px) scale(1.005); }
+    100% { -webkit-transform: translate(0, 0) scale(1.001); }
+}
+@keyframes glitchContainer {
+    0% { transform: translate(1px, 1px) scale(1.001); }
+    25% { transform: translate(-1px, 1px) scale(1.005); }
+    50% { transform: translate(1px, -1px) scale(1.001); }
+    75% { transform: translate(-1px, -1px) scale(1.005); }
+    100% { transform: translate(0, 0) scale(1.001); }
+}
+
+
+/* 2. SİYAH EKRAN FLASH'I */
+.flash-black #glitch-overlay {
+    /* gltich-overlay katmanını animasyon ile aktif hale getiriyoruz */
+    -webkit-animation: flashBlack 0.1s linear forwards;
+    animation: flashBlack 0.1s linear forwards;
+}
+
+/* Siyah katmanın hızla görünüp kaybolması */
+@-webkit-keyframes flashBlack {
+    0% { background-color: rgba(0, 0, 0, 0); opacity: 0; }
+    50% { background-color: rgba(0, 0, 0, 1); opacity: 1; }
+    100% { background-color: rgba(0, 0, 0, 0); opacity: 0; }
+}
+@keyframes flashBlack {
+    0% { background-color: rgba(0, 0, 0, 0); opacity: 0; }
+    50% { background-color: rgba(0, 0, 0, 1); opacity: 1; }
+    100% { background-color: rgba(0, 0, 0, 0); opacity: 0; }
+}
+
+
+/* 3. RGB METİN GLITCH (Başlıkların Kayması) */
+.glitch-text {
+    position: relative;
+}
+
+.glitch-text::before, .glitch-text::after {
+    content: attr(data-text); 
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Yazı rengi ve gölge */
+    color: #03A9F4;
+    text-shadow: 0 0 5px rgba(3, 169, 244, 0.5);
+}
+
+.glitch-red::before {
+    left: 2px;
+    text-shadow: -1px 0 red;
+    /* random clip bölgesi - bu sürekli değişen gltich etkisini yaratır */
+    -webkit-clip: rect(44px, 9999px, 56px, 0);
+    clip: rect(44px, 9999px, 56px, 0);
+    -webkit-animation: glitch-anim-red 2s infinite linear alternate-reverse;
+    animation: glitch-anim-red 2s infinite linear alternate-reverse;
+}
+
+.glitch-blue::after {
+    left: -2px;
+    text-shadow: -1px 0 blue;
+    -webkit-clip: rect(85px, 9999px, 140px, 0);
+    clip: rect(85px, 9999px, 140px, 0);
+    -webkit-animation: glitch-anim-blue 3s infinite linear alternate-reverse;
+    animation: glitch-anim-blue 3s infinite linear alternate-reverse;
+}
+
+/* Glitch animasyonlarının anahtar kareleri */
+@-webkit-keyframes glitch-anim-red {
+    0% { -webkit-clip: rect(20px, 9999px, 50px, 0); }
+    25% { -webkit-clip: rect(60px, 9999px, 80px, 0); }
+    50% { -webkit-clip: rect(10px, 9999px, 40px, 0); }
+    75% { -webkit-clip: rect(70px, 9999px, 100px, 0); }
+    100% { -webkit-clip: rect(30px, 9999px, 60px, 0); }
+}
+@keyframes glitch-anim-red {
+    0% { clip: rect(20px, 9999px, 50px, 0); }
+    25% { clip: rect(60px, 9999px, 80px, 0); }
+    50% { clip: rect(10px, 9999px, 40px, 0); }
+    75% { clip: rect(70px, 9999px, 100px, 0); }
+    100% { clip: rect(30px, 9999px, 60px, 0); }
+}
+
+@-webkit-keyframes glitch-anim-blue {
+    0% { -webkit-clip: rect(30px, 9999px, 60px, 0); }
+    25% { -webkit-clip: rect(10px, 9999px, 40px, 0); }
+    50% { -webkit-clip: rect(70px, 9999px, 100px, 0); }
+    75% { -webkit-clip: rect(20px, 9999px, 50px, 0); }
+    100% { -webkit-clip: rect(60px, 9999px, 80px, 0); }
+}
+@keyframes glitch-anim-blue {
+    0% { clip: rect(30px, 9999px, 60px, 0); }
+    25% { clip: rect(10px, 9999px, 40px, 0); }
+    50% { clip: rect(70px, 9999px, 100px, 0); }
+    75% { clip: rect(20px, 9999px, 50px, 0); }
+    100% { clip: rect(60px, 9999px, 80px, 0); }
+}
+
+/* İlerleme çubuğu çizgileri */
+@-webkit-keyframes kayma {
+    from { background-position: 0 0; }
+    to { background-position: -40px 0; }
+}
+@keyframes kayma {
+    from { background-position: 0 0; }
+    to { background-position: -40px 0; }
+}
+
+/* Hata ve diğer stil kuralları (Değişmedi) */
+h1, h2 {
+    color: #03A9F4;
+    text-shadow: 0 0 5px rgba(3, 169, 244, 0.5);
+}
+.hata-sayac {
+    color: #FF5252;
+    text-shadow: 0 0 8px rgba(255, 82, 82, 1.0);
+    font-size: 1.2em;
+}
+#nihai-hata-kutusu {
+    width: 100%;
+    background-color: #330c0c;
+    border: 5px solid #FF5252;
+    padding: 60px;
+    margin-top: 60px;
+    border-radius: 0;
+    box-shadow: 0 0 60px rgba(255, 82, 82, 1.0);
+}
+#yeniden-baslat-butonu {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    padding: 10px 20px;
+    background-color: rgba(51, 51, 51, 0.8);
+    color: #ffcc4d;
+    border: 1px solid #ffcc4d;
+    font-size: 0.9em;
+    z-index: 2000;
+    box-shadow: none;
+}
+.gizli {
+    display: none !important;
+}
